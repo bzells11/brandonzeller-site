@@ -1,26 +1,9 @@
 {
-  "redirects": [
-    {
-      "source": "/resume.pdf",
-      "destination": "/Brandon_Zeller_Resume.pdf",
-      "permanent": true
-    }
-  ],
+  "redirects": [{ "source": "/resume.pdf", "destination": "/Brandon_Zeller_Resume.pdf", "permanent": true }],
   "headers": [
     {
       "source": "/(opengraph-image|apple-icon)",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "image/png"
-        }
-      ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/esepsy",
-      "destination": "/esepsy/index.html"
+      "headers": [{ "key": "Content-Type", "value": "image/png" }]
     }
   ]
 }
