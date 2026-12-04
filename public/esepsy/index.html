@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working Out Because I Want To | Brandon Zeller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-900: oklch(0.27 0.05 160);
+  --green-800: oklch(0.33 0.06 160);
+  --green-200: oklch(0.86 0.04 150);
+  --sand-50:  oklch(0.975 0.012 85);
+  --sand-100: oklch(0.945 0.022 82);
+  --sand-200: oklch(0.89 0.03 80);
+  --ink:      oklch(0.22 0.02 160);
+  --ink-soft: oklch(0.42 0.02 160);
+  --lane:     oklch(0.66 0.16 42);
+  --lane-dk:  oklch(0.52 0.15 40);
+  --cream:    oklch(0.96 0.02 90);
+
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Hanken Grotesk", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.94rem);
+  --step-0:  clamp(1.02rem, 0.98rem + 0.2vw, 1.13rem);
+  --step-1:  clamp(1.25rem, 1.15rem + 0.5vw, 1.55rem);
+  --step-2:  clamp(1.6rem, 1.4rem + 1vw, 2.2rem);
+  --step-3:  clamp(2.2rem, 1.8rem + 2vw, 3.6rem);
+
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 32px; --s6: 48px; --s7: 72px; --s8: 112px;
+  --wrap: 1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--sand-50);color:var(--ink);font-family:var(--sans);font-size:var(--step-0);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--s4)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:normal;margin:0}
+p{margin:0 0 var(--s3)}
+p:last-child{margin-bottom:0}
+.mono{font-family:var(--mono);font-size:var(--step--1);letter-spacing:0.02em}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--green-900);color:var(--cream);border-bottom:1px solid oklch(1 0 0 / 0.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);height:60px}
+.nav .who{font-family:var(--serif);font-size:1.05rem}
+.nav .who span{opacity:.65;font-family:var(--sans);font-size:var(--step--1);margin-left:var(--s2)}
+.nav ul{display:flex;gap:var(--s4);list-style:none;margin:0;padding:0;font-size:var(--step--1)}
+.nav a{text-decoration:none;opacity:.8;padding:var(--s2) 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{opacity:1;border-color:var(--lane)}
+a:focus-visible{outline:2px solid var(--lane);outline-offset:3px}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* hero */
+.hero{background:var(--green-900);color:var(--cream);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:var(--s6);padding-top:var(--s7);padding-bottom:var(--s8);position:relative;z-index:1}
+.hero .kicker{color:var(--green-200);margin-bottom:var(--s4)}
+.hero h1{font-size:var(--step-3);line-height:1.08;max-width:17ch}
+.hero .sub{margin-top:var(--s4);font-size:var(--step-1);line-height:1.45;color:oklch(0.9 0.02 120);max-width:32ch;font-family:var(--serif);font-weight:400}
+.lanes{position:absolute;inset:auto -10% -38% auto;width:min(760px,90vw);opacity:.9;pointer-events:none}
+.bib{align-self:end;background:var(--cream);color:var(--ink);padding:var(--s5);border-radius:3px;box-shadow:0 18px 40px -18px oklch(0 0 0 / .55);transform:rotate(-1.5deg)}
+.bib .num{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--lane-dk)}
+.bib dl{margin:var(--s4) 0 0;display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s4)}
+.bib dt{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);padding-top:3px}
+.bib dd{margin:0;font-weight:500}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-bottom:var(--s7)}.bib{max-width:380px;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero .sub,.hero .kicker,.bib{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero .sub{animation-delay:.08s}.bib{animation-delay:.18s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  .bib{animation-name:rise-bib}
+  @keyframes rise-bib{from{opacity:0;transform:translateY(14px) rotate(-1.5deg)}to{transform:rotate(-1.5deg)}}
+}
+
+/* sections */
+section.block{padding:var(--s8) 0;border-top:1px solid var(--sand-200)}
+section.alt{background:var(--sand-100)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:var(--s6)}
+.label{position:sticky;top:96px;align-self:start}
+.label .n{font-family:var(--serif);font-size:var(--step-2);color:var(--lane-dk);line-height:1}
+.label .t{display:block;margin-top:var(--s2);color:var(--ink-soft)}
+.content h2{font-size:var(--step-2);line-height:1.15;margin-bottom:var(--s4);max-width:24ch}
+.content .lede{font-size:var(--step-1);font-family:var(--serif);line-height:1.45;max-width:38ch}
+.prose{max-width:62ch}
+@media (max-width:760px){.row{grid-template-columns:1fr;gap:var(--s4)}.label{position:static}section.block{padding:var(--s7) 0}}
+
+/* goals */
+.goals{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s4);margin:var(--s5) 0 var(--s6);align-items:start}
+.goal{background:var(--sand-50);border:1px solid var(--sand-200);padding:var(--s5);border-radius:2px}
+.goal:first-child{border-top:4px solid var(--lane)}
+.goal:last-child{margin-top:var(--s6);border-top:4px solid var(--green-800)}
+.goal .mono{color:var(--ink-soft);display:block;margin-bottom:var(--s3)}
+.goal p{font-family:var(--serif);font-size:var(--step-1);line-height:1.4}
+@media (max-width:760px){.goals{grid-template-columns:1fr}.goal:last-child{margin-top:0}}
+.why{border-left:3px solid var(--lane);padding-left:var(--s4)}
+.why h3{font-size:var(--step-1);margin-bottom:var(--s3)}
+
+/* book */
+.book{display:grid;grid-template-columns:auto 1fr;gap:var(--s6);align-items:start}
+.spine{width:150px;aspect-ratio:2/3;background:var(--green-800);color:var(--cream);padding:var(--s4) var(--s3);display:flex;flex-direction:column;justify-content:space-between;border-radius:2px 6px 6px 2px;box-shadow:inset 6px 0 0 oklch(0 0 0 / .18)}
+.spine b{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.05}
+.spine small{font-size:.75rem;opacity:.8}
+.qa{display:grid;gap:var(--s5)}
+.qa h3{font-family:var(--sans);font-weight:600;font-size:var(--step-0);margin-bottom:var(--s2)}
+@media (max-width:640px){.book{grid-template-columns:1fr}.spine{width:120px}}
+
+/* strategies */
+.strat{display:grid;grid-template-columns:72px 1fr;gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--sand-200)}
+.strat:first-of-type{padding-top:0}
+.strat .big{font-family:var(--serif);font-size:3rem;line-height:.9;color:var(--sand-200);-webkit-text-stroke:1px var(--lane-dk)}
+.strat h3{font-size:var(--step-1);margin-bottom:var(--s3)}
+.tag{display:inline-block;font-family:var(--mono);font-size:.78rem;background:var(--green-800);color:var(--cream);padding:2px 8px;border-radius:2px;margin-bottom:var(--s3)}
+.strat dl{margin:0;display:grid;gap:var(--s3)}
+.strat dt{font-weight:600}
+.strat dd{margin:0;max-width:60ch}
+.obstacles{margin-top:var(--s6)}
+.obstacles h3{font-size:var(--step-1);margin-bottom:var(--s3)}
+.obstacles ul{margin:0;padding:0;list-style:none;max-width:62ch}
+.obstacles li{padding:var(--s3) 0 var(--s3) var(--s4);border-top:1px solid var(--sand-200);position:relative}
+.obstacles li::before{content:"";position:absolute;left:0;top:1.35em;width:10px;height:2px;background:var(--lane)}
+.obstacles li b{font-weight:600}
+
+/* tracking */
+.proofs{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);margin-top:var(--s5)}
+.proof figure{margin:0}
+.proof h3{font-size:var(--step-1);margin:var(--s4) 0 var(--s2)}
+.log{width:100%;border-collapse:collapse;margin-top:var(--s3);font-size:var(--step--1)}
+.log th{font-family:var(--mono);font-weight:500;text-align:left;border-bottom:2px solid var(--ink);padding:var(--s2) var(--s2) var(--s2) 0}
+.log td{border-bottom:1px solid var(--sand-200);padding:var(--s2) var(--s2) var(--s2) 0;color:var(--ink-soft)}
+@media (max-width:760px){.proofs{grid-template-columns:1fr}}
+.stat{background:var(--green-900);color:var(--cream);padding:var(--s5);border-radius:3px;display:flex;align-items:center;gap:var(--s4)}
+.stat b{font-family:var(--serif);font-weight:500;font-size:3.4rem;line-height:1;color:var(--lane)}
+.stat span{font-size:var(--step--1);line-height:1.4;color:var(--green-200)}
+.ref{padding:var(--s6) 0;border-top:1px solid var(--sand-200)}
+.ref h2{font-family:var(--sans);font-weight:600;font-size:var(--step-0);margin-bottom:var(--s2)}
+.ref p{max-width:62ch;padding-left:2em;text-indent:-2em;color:var(--ink-soft)}
+
+/* takeaways */
+.takeaways{list-style:none;margin:var(--s5) 0 var(--s7);padding:0;counter-reset:t}
+.takeaways li{counter-increment:t;display:grid;grid-template-columns:64px 1fr;gap:var(--s3);padding:var(--s4) 0;border-top:1px solid oklch(1 0 0 / .15)}
+.takeaways li::before{content:counter(t,decimal-leading-zero);font-family:var(--mono);color:var(--lane);padding-top:.5em}
+.takeaways p{font-family:var(--serif);font-size:var(--step-2);line-height:1.2;margin:0}
+section.dark{background:var(--green-900);color:var(--cream);border-top:0}
+section.dark .label .t{color:var(--green-200)}
+section.dark .label .n{color:var(--lane)}
+.advice{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin-top:var(--s5)}
+.advice div{border-top:3px solid var(--lane);padding-top:var(--s3)}
+.advice div:nth-child(2){margin-top:var(--s5)}
+.advice div:nth-child(3){margin-top:var(--s6)}
+.sub-h{font-size:var(--step-1);margin:var(--s6) 0 var(--s3)}
+@media (max-width:760px){.advice{grid-template-columns:1fr}.advice div:nth-child(n){margin-top:0}.takeaways li{grid-template-columns:44px 1fr}}
+
+footer{background:var(--green-900);color:var(--green-200);font-size:var(--step--1);padding:var(--s5) 0;border-top:1px solid oklch(1 0 0 / .1)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s3)}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <div class="who">Brandon Zeller<span>Course Project</span></div>
+    <ul>
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#book">Book</a></li>
+      <li><a href="#strategies">Strategies</a></li>
+      <li><a href="#tracking">Tracking</a></li>
+      <li><a href="#takeaways">Takeaways</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="lanes" viewBox="0 0 760 520" aria-hidden="true" fill="none">
+    <g stroke="oklch(1 0 0 / 0.09)" stroke-width="2">
+      <path d="M760 80 H420 A220 220 0 0 0 420 520"/>
+      <path d="M760 130 H420 A170 170 0 0 0 420 470"/>
+      <path d="M760 180 H420 A120 120 0 0 0 420 420"/>
+    </g>
+    <path d="M760 230 H420 A70 70 0 0 0 420 370" stroke="oklch(0.66 0.16 42)" stroke-width="3"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="kicker mono">ESEPSY 1259 · Autumn 2026 · The Ohio State University</p>
+      <h1>Working out because I want to.</h1>
+      <p class="sub">What No Sweat by Michelle Segar taught me about actually staying consistent at the gym.</p>
+    </div>
+    <aside class="bib" aria-label="Project at a glance">
+      <div class="num">1259</div>
+      <dl>
+        <dt>Book</dt><dd>No Sweat, Michelle Segar</dd>
+        <dt>Goal</dt><dd>4 workouts a week</dd>
+        <dt>Tracked</dt><dd>Notebook workout log</dd>
+        <dt>Length</dt><dd>16 days, 8 workouts</dd>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<main>
+
+<section class="block" id="intro">
+  <div class="wrap row">
+    <div class="label"><span class="n">01</span><span class="t mono">Intro</span></div>
+    <div class="content">
+      <h2>Hey, I'm Brandon.</h2>
+      <div class="prose">
+        <p class="lede">I'm in my first year at Ohio State studying Business Administration in the Fisher College of Business, and I'm from Syosset, New York.</p>
+        <p>Outside of class I build apps and edit videos. This semester I wanted to fix my relationship with the gym, so for my course project I read <em>No Sweat</em> by Michelle Segar and tested two of her ideas on myself. This site walks through my goals, what I tried, how I tracked it, and what I'd tell other students.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="goals">
+  <div class="wrap row">
+    <div class="label"><span class="n">02</span><span class="t mono">My goals</span></div>
+    <div class="content">
+      <h2>Two SMART goals for the semester</h2>
+      <div class="goals">
+        <div class="goal">
+          <span class="mono">Goal 1 · Consistency</span>
+          <p>By the end of the semester, I will work out at least 4 days a week and I'll pick exercises I actually enjoy instead of ones I feel obligated to do.</p>
+        </div>
+        <div class="goal">
+          <span class="mono">Goal 2 · How it feels</span>
+          <p>By the end of the semester, I'll track how exercise makes me feel immediately after instead of focusing only on results like my appearance.</p>
+        </div>
+      </div>
+      <div class="why prose">
+        <h3>Why I wanted to change</h3>
+        <p>Once school started my schedule got packed. I study late, and the gym closes at midnight. Working out started to feel like a chore I kept skipping, so I wanted to find a way to actually want to go instead of forcing it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="book">
+  <div class="wrap row">
+    <div class="label"><span class="n">03</span><span class="t mono">The book</span></div>
+    <div class="content">
+      <h2>Why I picked <em>No Sweat</em></h2>
+      <div class="book">
+        <div class="spine" aria-hidden="true"><b>No Sweat</b><small>Michelle Segar</small></div>
+        <div class="qa prose">
+          <div>
+            <h3>What it is</h3>
+            <p><em>No Sweat: How the Simple Science of Motivation Can Bring You a Lifetime of Fitness</em> by Michelle Segar, a researcher who studies motivation and why people stick with exercise or quit.</p>
+          </div>
+          <div>
+            <h3>Why I chose it</h3>
+            <p>My problem wasn't knowing what workouts to do. It was staying motivated. The book is about why people quit exercising and how to turn it into something you want to keep doing. That was exactly my issue.</p>
+          </div>
+          <div>
+            <h3>How it connects to my goals</h3>
+            <p>Both of my goals come straight from the book. Goal 1 is about picking exercise I enjoy, and Goal 2 is about noticing how I feel right after working out instead of only caring about how I look.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="strategies">
+  <div class="wrap row">
+    <div class="label"><span class="n">04</span><span class="t mono">Strategies</span></div>
+    <div class="content">
+      <h2>Two ideas from the book I put to work</h2>
+
+      <article class="strat">
+        <div class="big" aria-hidden="true">1</div>
+        <div>
+          <span class="tag">Goes with Goal 1</span>
+          <h3>Choose movement you actually enjoy, and count all of it</h3>
+          <dl>
+            <dt>The idea</dt>
+            <dd>Segar says people stick with exercise when they pick activities they like, not ones they think they should do. She also says any movement counts, not just a full gym session.</dd>
+            <dt>How I used it</dt>
+            <dd>Instead of forcing workouts I don't like, I stuck with the one I do like, which is lifting. Every workout I logged was a lifting session of about an hour.</dd>
+            <dt>How it worked</dt>
+            <dd>Pretty well. I enjoyed every session, and I think that's why I kept coming back. From November 15 to November 30 I lifted 8 times, which works out to about 3.5 days a week. That's a little under my goal of 4. Enjoying the workout got me there most days, but it didn't save every day.</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="strat">
+        <div class="big" aria-hidden="true">2</div>
+        <div>
+          <span class="tag">Goes with Goal 2</span>
+          <h3>Work out for the immediate rewards, not long-term looks</h3>
+          <dl>
+            <dt>The idea</dt>
+            <dd>Segar says exercising for long-term results like weight or appearance usually doesn't last. Feeling better right away, like having more energy and less stress, gives you a real reason to come back.</dd>
+            <dt>How I used it</dt>
+            <dd>After each workout I wrote down how I felt in my notebook. Doing that made me notice the payoff the same day instead of waiting weeks to see a change in the mirror.</dd>
+            <dt>How it worked</dt>
+            <dd>I felt good after all 8 workouts. It wasn't some huge change, I'd say I felt a little better than before I went, but it was the same result every time. Seeing "good" written down eight times in a row is a better argument for going than anything I could tell myself.</dd>
+          </dl>
+        </div>
+      </article>
+
+      <div class="obstacles">
+        <h3>Obstacles and how I handled them</h3>
+        <ul>
+          <li><b>The gym closes at midnight and I study late.</b> I moved my workouts earlier in the day, and that fixed it.</li>
+          <li><b>Busy weeks with exams.</b> Same fix. Getting the workout in earlier meant studying late couldn't push it off the schedule.</li>
+          <li><b>Days I just didn't feel like it.</b> I'll be honest, on those days I skipped. This is the one I didn't solve, and it's the reason I landed at 3.5 days a week instead of 4. Next time I'd try Segar's idea that any movement counts and do something short instead of nothing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="tracking">
+  <div class="wrap row">
+    <div class="label"><span class="n">05</span><span class="t mono">Tracking</span></div>
+    <div class="content">
+      <h2>The proof</h2>
+      <p class="prose">I tracked both strategies for 16 days, from November 15 to November 30. I kept the log by hand in a notebook and then copied it into a spreadsheet. Here's what it shows.</p>
+      <div class="proofs">
+        <div class="proof">
+          <figure>
+            <div class="stat"><b>8</b><span>workouts in 16 days<br>about 3.5 a week, goal was 4</span></div>
+          </figure>
+          <h3>Strategy 1: Workout log</h3>
+          <p>After every workout I wrote down the date, what I did, and how long it was. I only did workouts I enjoy, so every entry is lifting.</p>
+          <table class="log" aria-label="My workout log">
+            <thead><tr><th>Date</th><th>Workout</th><th>Minutes</th></tr></thead>
+            <tbody><tr><td>Sun, Nov 15</td><td>Lifting</td><td>60</td></tr><tr><td>Mon, Nov 16</td><td>Lifting</td><td>60</td></tr><tr><td>Thu, Nov 19</td><td>Lifting</td><td>60</td></tr><tr><td>Sun, Nov 22</td><td>Lifting</td><td>60</td></tr><tr><td>Mon, Nov 23</td><td>Lifting</td><td>60</td></tr><tr><td>Thu, Nov 26</td><td>Lifting</td><td>60</td></tr><tr><td>Sun, Nov 29</td><td>Lifting</td><td>60</td></tr><tr><td>Mon, Nov 30</td><td>Lifting</td><td>60</td></tr></tbody>
+          </table>
+        </div>
+        <div class="proof">
+          <figure>
+            <div class="stat"><b>8/8</b><span>workouts where I felt<br>good afterward</span></div>
+          </figure>
+          <h3>Strategy 2: How I felt after</h3>
+          <p>Right after each workout I wrote down how I felt in the same notebook. I originally planned to use a mood app with number ratings, but a notebook was easier to keep up with, so I used words instead of scores.</p>
+          <table class="log" aria-label="How I felt after each workout">
+            <thead><tr><th>Date</th><th>How I felt after</th></tr></thead>
+            <tbody><tr><td>Sun, Nov 15</td><td>Good</td></tr><tr><td>Mon, Nov 16</td><td>Good</td></tr><tr><td>Thu, Nov 19</td><td>Good</td></tr><tr><td>Sun, Nov 22</td><td>Good</td></tr><tr><td>Mon, Nov 23</td><td>Good</td></tr><tr><td>Thu, Nov 26</td><td>Good</td></tr><tr><td>Sun, Nov 29</td><td>Good</td></tr><tr><td>Mon, Nov 30</td><td>Good</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block dark" id="takeaways">
+  <div class="wrap row">
+    <div class="label"><span class="n">06</span><span class="t mono">Takeaways</span></div>
+    <div class="content">
+      <h2>What I learned</h2>
+      <ol class="takeaways">
+        <li><p>Why I work out matters more than having the perfect workout plan.</p></li>
+        <li><p>Feeling better today is a better reason to go than how I might look in three months.</p></li>
+        <li><p>Missing a day isn't failing. Any movement counts, so a short workout beats skipping.</p></li>
+      </ol>
+
+      <h3 class="sub-h">Did I meet my goals?</h3>
+      <p class="prose">Mostly, yes. For Goal 1, every workout was exercise I actually enjoy, and I averaged about 3.5 days a week. That's just short of 4, and the gap came from the days I didn't feel like going and skipped. For Goal 2, I met it. I wrote down how I felt after every single workout, and I stopped judging a session by how I looked.</p>
+
+      <h3 class="sub-h">My advice for other students</h3>
+      <div class="advice">
+        <div><p>Pick exercise you actually like, even if it doesn't feel like a "real" workout.</p></div>
+        <div><p>Pay attention to how you feel right after working out, not just the mirror.</p></div>
+        <div><p>Plan your workouts at the start of the week so a busy schedule doesn't decide for you.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ref" id="reference">
+  <div class="wrap">
+    <h2>Reference</h2>
+    <p>Segar, M. (2015). <em>No sweat: How the simple science of motivation can bring you a lifetime of fitness</em>. AMACOM.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Brandon Zeller · Course Project, ESEPSY 1259</span>
+    <span>Book: <em>No Sweat</em> by Michelle Segar</span>
+  </div>
+</footer>
+
+</body>
+</html>
