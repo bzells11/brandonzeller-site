@@ -8,5 +8,5 @@ export const contents = {
   work: { id: "work", page: "08", label: "Work", title: "Five jobs, real experience" },
   masthead: { id: "masthead", page: "12", label: "Clubs & Honors", title: "The masthead" },
   back: { id: "off-the-clock", page: "15", label: "Back Page", title: "Off the clock" },
-  contact: { id: "contact", page: "16", label: "Letters", title: "Get in touch" },
+  contact: { id: "contact", page: "16", label: "Contact", title: "Get in touch" },
 } as const;

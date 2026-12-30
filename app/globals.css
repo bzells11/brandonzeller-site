@@ -347,6 +347,18 @@ body {
   }
 }
 
+/* Top bar links that wait for the contact strip to scroll away (components/NavReveal.tsx).
+   Without JavaScript they're simply always there. */
+.nav-late {
+  transition:
+    opacity 0.35s var(--ease-easy),
+    visibility 0.35s;
+}
+.js:not([data-nav-links]) .nav-late {
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* First letter of a story, set big. */
 @utility drop-cap {
   &::first-letter {

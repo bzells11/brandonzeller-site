@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { preload } from "react-dom";
 import { site } from "@/content/site";
 import { contents } from "./contents";
 import { CoverTilt } from "./CoverTilt";
-import { ArrowUpRight, Barcode, Container, Kicker } from "./ui";
+import { ArrowUpRight, Barcode, Container, Kicker, LineIcon, LinkedInIcon } from "./ui";
 
 const srcSet = "/headshot-480.webp 480w, /headshot-640.webp 640w, /headshot-960.webp 960w";
 const sizes = "(min-width: 1024px) 31rem, 92vw";
@@ -19,7 +18,7 @@ export function Cover() {
 
   return (
     <header className="overflow-x-clip border-b border-ink">
-      <Container className="grid gap-12 py-8 sm:py-12 lg:grid-cols-2 lg:gap-0 lg:py-16">
+      <Container className="grid gap-6 py-5 sm:gap-10 sm:py-12 lg:grid-cols-2 lg:gap-0 lg:py-16">
         <div className="lg:order-2 lg:pl-14">
           <CoverPage />
         </div>
@@ -178,6 +177,9 @@ function Sticker({ ring: text, big, small }: { ring: string; big: string; small:
   );
 }
 
+const stripLink =
+  "flex flex-col items-center gap-2 py-4 font-sans text-sm font-semibold transition-colors duration-500 ease-easy hover:bg-marker";
+
 function ContentsPage() {
   const entries = [
     contents.intro,
@@ -204,6 +206,32 @@ function ContentsPage() {
         builder of real products made with AI. This issue covers the app, the
         jobs, and life off the clock.
       </p>
+
+      {/* Ways to reach me. On phones this row moves up to sit right under the cover. */}
+      <ul
+        id="contact-strip"
+        aria-label="Get in touch"
+        className="anim-rise order-first mb-10 grid grid-cols-3 divide-x divide-rule border-y border-ink [animation-delay:120ms] lg:order-none lg:mt-8 lg:mb-0"
+      >
+        <li>
+          <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className={stripLink}>
+            <LinkedInIcon className="size-5" />
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`} className={stripLink}>
+            <LineIcon name="email" />
+            Email
+          </a>
+        </li>
+        <li>
+          <a href={site.links.github} target="_blank" rel="noopener noreferrer" className={stripLink}>
+            <LineIcon name="github" />
+            GitHub
+          </a>
+        </li>
+      </ul>
 
       <nav aria-label="Contents" className="mt-10">
         <ol className="border-t border-ink">
@@ -232,39 +260,6 @@ function ContentsPage() {
           ))}
         </ol>
       </nav>
-
-      <ul className="anim-rise mt-8 grid grid-cols-2 gap-2.5 font-sans text-sm font-semibold [animation-delay:650ms] sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-2 lg:mt-auto lg:pt-10 [&_a]:flex [&_a]:h-12 [&_a]:items-center [&_a]:justify-center [&_a]:rounded-md [&_a]:border [&_a]:border-ink sm:[&_a]:inline sm:[&_a]:h-auto sm:[&_a]:border-0">
-        <li>
-          <a href={`mailto:${site.email}`} className="marker">
-            Email
-          </a>
-        </li>
-        <li>
-          <a
-            href={site.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="marker"
-          >
-            LinkedIn
-          </a>
-        </li>
-        <li>
-          <a
-            href={site.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="marker"
-          >
-            GitHub
-          </a>
-        </li>
-        <li>
-          <Link href="/resume" className="marker">
-            Resume
-          </Link>
-        </li>
-      </ul>
     </div>
   );
 }

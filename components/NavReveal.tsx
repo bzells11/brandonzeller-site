@@ -1,0 +1,33 @@
+"use client";
+
+import { useEffect } from "react";
+
+// The top bar's LinkedIn and Contact links repeat the contact strip on the opening screen, so they stay hidden until the strip
+// scrolls away. If the strip doesn't fit on the opening screen (very small phones), they show the whole time.
+// The hiding itself is in globals.css (.nav-late).
+export function NavReveal() {
+  useEffect(() => {
+    const strip = document.getElementById("contact-strip");
+    const root = document.documentElement;
+    if (!strip) return;
+
+    const update = () => {
+      // offsetTop ignores the strip's entrance animation, so the measurement is right from the first frame.
+      let top = 0;
+      for (let el: HTMLElement | null = strip; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+      const bottom = top + strip.offsetHeight;
+      const navHeight = 48;
+      root.toggleAttribute("data-nav-links", bottom > innerHeight || scrollY + navHeight >= bottom);
+    };
+
+    const io = new IntersectionObserver(update, { rootMargin: "-48px 0px 0px 0px" });
+    io.observe(strip);
+    addEventListener("resize", update);
+    return () => {
+      io.disconnect();
+      removeEventListener("resize", update);
+      root.removeAttribute("data-nav-links");
+    };
+  }, []);
+  return null;
+}
