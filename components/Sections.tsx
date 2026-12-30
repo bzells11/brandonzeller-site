@@ -355,11 +355,11 @@ function BackIssues() {
   return (
     <div className="mt-16 sm:mt-20">
       <p className="border-b-[3px] border-ink pb-2 font-sans text-kicker font-semibold uppercase">Every issue</p>
-      <ul className="mt-6 grid grid-cols-2 gap-4 sm:flex sm:items-stretch sm:gap-6">
+      <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 lg:flex lg:items-stretch lg:gap-6">
         {site.issues.map((iss, i) => (
           <li
             key={iss.number}
-            className="reveal flex sm:w-44"
+            className="reveal flex lg:w-44"
             style={delay(i * 120)}
             // Covers you can open sit at the bottom of the screen until you reach the shelf (see IssueDock).
             data-dock={clickable(iss) ? "" : undefined}
@@ -422,7 +422,7 @@ function BackIssues() {
             </div>
           </li>
         ))}
-        <li className="reveal col-span-2 flex flex-col justify-between rounded-lg border border-ink p-5 sm:ml-auto sm:max-w-xs" style={delay(240)}>
+        <li className="reveal col-span-2 flex flex-col justify-between rounded-lg border border-ink p-5 md:col-span-4 lg:ml-auto lg:max-w-xs" style={delay(240)}>
           <div>
             <p className="font-sans text-kicker font-semibold uppercase text-muted">Subscribe</p>
             <p className="mt-2 font-display text-2xl leading-tight font-bold">Get the next issue when it drops.</p>
