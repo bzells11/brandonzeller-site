@@ -149,17 +149,31 @@ function Entry({ entry: e }: { entry: ResumeEntry }) {
         <span className="italic">{e.title}</span>
         <span className="font-sans text-sm text-muted">· {e.location}</span>
       </p>
-      {e.bullets.length > 0 && (
-        <ul className="mt-3 space-y-2 print:mt-1.5 print:space-y-0.5">
-          {e.bullets.map((b) => (
-            <li key={b} className="relative pl-6 text-lg leading-relaxed print:text-[1.45rem] print:leading-snug">
-              <span aria-hidden="true" className="absolute top-[0.7em] left-0 h-[3px] w-3 bg-ink print:h-[2px]" />
-              {b}
-            </li>
-          ))}
-        </ul>
-      )}
+      <Bullets items={e.bullets} />
+      {e.earlier?.map((r) => (
+        <div key={r.title} className="mt-5 print:mt-1.5">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+            <p className="text-lg italic print:text-[1.45rem]">{r.title}</p>
+            <p className="shrink-0 font-sans text-kicker font-semibold uppercase text-muted">{r.dates}</p>
+          </div>
+          <Bullets items={r.bullets} />
+        </div>
+      ))}
     </article>
+  );
+}
+
+function Bullets({ items }: { items: string[] }) {
+  if (items.length === 0) return null;
+  return (
+    <ul className="mt-3 space-y-2 print:mt-1.5 print:space-y-0.5">
+      {items.map((b) => (
+        <li key={b} className="relative pl-6 text-lg leading-relaxed print:text-[1.45rem] print:leading-snug">
+          <span aria-hidden="true" className="absolute top-[0.7em] left-0 h-[3px] w-3 bg-ink print:h-[2px]" />
+          {b}
+        </li>
+      ))}
+    </ul>
   );
 }
 

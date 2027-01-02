@@ -9,6 +9,8 @@ export type ResumeEntry = {
   location: string;
   dates: string;
   bullets: string[];
+  // Earlier roles at the same place, shown under the same heading.
+  earlier?: { title: string; dates: string; bullets: string[] }[];
 };
 
 export const resume = {
@@ -51,6 +53,16 @@ export const resume = {
       bullets: [
         "Designed and built the company's new website, including mobile optimization and a contact form.",
       ],
+      earlier: [
+        {
+          title: "Marketing Intern",
+          dates: "June 2024 – August 2024",
+          bullets: [
+            "Supported digital marketing campaigns, gaining hands-on experience in analytics and content strategy.",
+            "Evaluated and compared software applications across multiple devices to inform team decisions.",
+          ],
+        },
+      ],
     },
     {
       org: "Syosset High School, IT Department",
@@ -82,16 +94,6 @@ export const resume = {
       bullets: [
         "Supervised and mentored a group of children ages 6–9, creating a safe and engaging environment.",
         "Provided dedicated one-on-one support for a camper with special needs, ensuring inclusion and safety.",
-      ],
-    },
-    {
-      org: "XZellerate Media",
-      title: "Marketing Intern",
-      location: "Syosset, NY",
-      dates: "June 2024 – August 2024",
-      bullets: [
-        "Supported digital marketing campaigns, gaining hands-on experience in analytics and content strategy.",
-        "Evaluated and compared software applications across multiple devices to inform team decisions.",
       ],
     },
   ] satisfies ResumeEntry[],
