@@ -75,19 +75,19 @@ export default function ResumePage() {
           {/* Body */}
           <Block title="Education">
             {resume.education.map((e) => (
-              <Entry key={e.org} entry={e} />
+              <Entry key={`${e.org} ${e.title}`} entry={e} />
             ))}
           </Block>
 
           <Block title="Experience">
             {resume.work.map((e) => (
-              <Entry key={e.org} entry={e} />
+              <Entry key={`${e.org} ${e.title}`} entry={e} />
             ))}
           </Block>
 
           <Block title="Activities & leadership">
             {resume.activities.map((e) => (
-              <Entry key={e.org} entry={e} />
+              <Entry key={`${e.org} ${e.title}`} entry={e} />
             ))}
           </Block>
 

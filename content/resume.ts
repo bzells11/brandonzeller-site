@@ -12,7 +12,7 @@ export type ResumeEntry = {
 };
 
 export const resume = {
-  updated: "Fall 2026",
+  updated: "Winter 2027",
 
   education: [
     {
@@ -41,6 +41,15 @@ export const resume = {
         "Welcome and introduce guests to the venue, setting the stage for an immersive escape room experience.",
         "Brief players on game storylines, rules, and objectives to ensure full engagement before each session.",
         "Operate a control room using live camera feeds and a microphone to monitor gameplay and deliver real-time hints.",
+      ],
+    },
+    {
+      org: "XZellerate Media",
+      title: "Website Designer (Freelance)",
+      location: "Syosset, NY",
+      dates: "December 2026",
+      bullets: [
+        "Designed and built the company's new website, including mobile layouts and a contact form.",
       ],
     },
     {
