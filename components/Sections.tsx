@@ -8,6 +8,20 @@ import { IssueDock } from "./IssueDock";
 import { CoverTilt } from "./CoverTilt";
 import { ArrowUpRight, Barcode, Container, Kicker, MaskTitle, Section, buttonStyles, delay, readTime } from "./ui";
 
+// Turns [text](url) in a content string into a link.
+function withLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return m ? (
+      <a key={part} href={m[2]} target="_blank" rel="noopener noreferrer" className="underline decoration-1 underline-offset-[0.2em]">
+        {m[1]}
+      </a>
+    ) : (
+      part
+    );
+  });
+}
+
 export function Intro() {
   const c = contents.intro;
   const [lead, ...rest] = site.about;
@@ -19,7 +33,7 @@ export function Intro() {
           <p className="drop-cap text-body">{lead}</p>
           {rest.map((p) => (
             <p key={p} className="mt-5 text-body">
-              {p}
+              {withLinks(p)}
             </p>
           ))}
         </div>

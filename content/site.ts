@@ -72,9 +72,11 @@ export const site = {
     { number: "03", season: "Coming soon", headline: "The next issue", lead: "Next project", story: "", icon: "", logo: "", href: "", archive: "" },
   ],
 
+  // Links work here: [text](https://example.com)
   about: [
     "I grew up in Syosset, Long Island, and I'm studying Business Administration at Ohio State's Fisher College of Business.",
     "I taught myself to code as a kid by building a game in Unity with C#. Now I design and ship full products using AI tools like Claude Code.",
+    "I design websites too. My latest is the new site for [XZellerate](https://www.xzellerate.com), my dad's media company.",
     "Right now I'm most interested in where business and technology overlap, and in entrepreneurship.",
   ],
 
