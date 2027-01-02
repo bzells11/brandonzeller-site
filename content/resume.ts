@@ -49,7 +49,7 @@ export const resume = {
       location: "Syosset, NY",
       dates: "December 2026",
       bullets: [
-        "Designed and built the company's new website, including mobile layouts and a contact form.",
+        "Designed and built the company's new website, including mobile optimization and a contact form.",
       ],
     },
     {
